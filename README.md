@@ -48,7 +48,7 @@ cd E:\HARRY; .\run.ps1 -Setup
 Use this after setup has already completed on that same computer. It reuses that computer's installed environment and starts HARRY without updating GitHub files.
 
 ```powershell
-cd E:\HARRY; .\run.ps1 -Run
+& "E:\HARRY\run.ps1" -Run
 ```
 
 ### 4. New device — update pendrive from GitHub, set up and run
