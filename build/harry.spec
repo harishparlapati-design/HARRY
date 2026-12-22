@@ -56,9 +56,14 @@ excludes = [
 ]
 
 datas = [
-    (os.path.join(PROJECT, "config.example.json"), "."),          # config template -> bundle
-    (os.path.join(PROJECT, "hay-harry_en_windows_v4_0_0.ppn"), "."),  # porcupine keyword (tiny)
+    (os.path.join(PROJECT, "config.example.json"), "."),  # config template -> bundle
 ]
+
+# The custom Porcupine keyword model is optional and is intentionally not
+# committed to Git. Include it only when the owner has installed it locally.
+keyword_model = os.path.join(PROJECT, "hay-harry_en_windows_v4_0_0.ppn")
+if os.path.isfile(keyword_model):
+    datas.append((keyword_model, "."))
 
 a = Analysis(
     [os.path.join(PROJECT, "main.py")],
