@@ -1,0 +1,96 @@
+{
+  "assistant_name": "Harry",
+  "user_name": "",
+  "wake_word": "harry",
+  "log_level": "INFO",
+  "models": {
+    "provider": "auto",
+    "local": {
+      "type": "ollama",
+      "url": "http://localhost:11434",
+      "chat_model": "llama3.1:latest",
+      "fast_chat_model": "",
+      "reasoning_model": "qwen3:4b",
+      "routing_model": "llama3.1:latest"
+    },
+    "online": {
+      "type": "none",
+      "url": "",
+      "api_key_env": "",
+      "model": ""
+    },
+    "vision_model": "",
+    "warm_on_start": true
+  },
+  "voice": {
+    "enabled": true,
+    "wake_word_mode": "text",
+    "porcupine_access_key_env": "PORCUPINE_ACCESS_KEY",
+    "keyword_path": "hay-harry_en_windows_v4_0_0.ppn",
+    "stt_model": "vosk-model-en-us-0.22",
+    "voice_gender": "male",
+    "voice_name": "",
+    "tts_rate": 170,
+    "tts_volume": 1.0,
+    "tts_sentence_pause_ms": 200,
+    "tts_max_sentence_chars": 240,
+    "tts_read_numbers": true,
+    "tts_expand_abbreviations": true,
+    "output_mode": "both",
+    "conversation": {
+      "mode": "push_to_talk",
+      "barge_in": true,
+      "vad_min_volume": 450,
+      "vad_silence_blocks": 4,
+      "max_utterance_seconds": 20,
+      "barge_max_seconds": 4
+    },
+    "verify_voice": false,
+    "voice_profile_path": "voice_profile.pkl"
+  },
+  "language": {
+    "preference": "auto"
+  },
+  "appearance": {
+    "theme": "system"
+  },
+  "integrations": {
+    "codex_enabled": true,
+    "claude_enabled": true,
+    "github_enabled": true
+  },
+  "security": {
+    "require_confirmation_for": "sensitive",
+    "allowed_dirs": []
+  },
+  "proactive": {
+    "enabled": true,
+    "briefing_hour": 8
+  },
+  "media": {
+    "image": {
+      "provider": "auto",
+      "diffusers_model": "data/models/sd-turbo",
+      "size": 512,
+      "steps": 4,
+      "automatic1111_url": "http://127.0.0.1:7860",
+      "comfyui_url": "http://127.0.0.1:8188",
+      "comfyui_workflow": "",
+      "openai_url": "https://api.openai.com/v1",
+      "openai_api_key_env": "OPENAI_API_KEY",
+      "openai_model": ""
+    },
+    "video": {
+      "provider": "auto",
+      "replicate_url": "https://api.replicate.com/v1",
+      "replicate_api_key_env": "REPLICATE_API_TOKEN",
+      "replicate_version": "",
+      "fal_url": "https://fal.run",
+      "fal_api_key_env": "FAL_KEY",
+      "fal_model": "",
+      "comfyui_url": "http://127.0.0.1:8188",
+      "comfyui_workflow": "",
+      "max_seconds": 10
+    }
+  }
+}

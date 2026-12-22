@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.11"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install core dependencies
+        # Only the portable core is installed in CI. Voice/vision/automation
+        # packages (vosk, pyttsx3, sounddevice, pyautogui, torch) are optional at
+        # runtime by design, so their absence must not break the import check.
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install flask requests beautifulsoup4 psutil numpy sympy
+
+      - name: Byte-compile every module
+        run: python -m compileall -q harry_core main.py tests tools
+
+      - name: Import every subsystem
+        run: python tests/import_check.py
+
+      - name: Autonomous coding engine safety tests
+        run: python tests/autonomous_coder_test.py
+
+      - name: Internal specialist team tests
+        run: python tests/team_orchestration_test.py
+
+      - name: Team task-plan tests
+        run: python tests/team_plan_test.py
+
+      - name: Self-development approval recovery tests
+        run: python tests/devwork_approval_test.py
+
+      - name: Plugin upgrade approval recovery tests
+        run: python tests/selfdev_approval_recovery_test.py
+      - name: MFA-backed conversational autonomous upgrade tests
+        run: python tests/conversational_autoupgrade_test.py
+
+      - name: Dashboard tests (deterministic, no model or hardware needed)
+        run: python tests/dashboard_test.py
+
+      - name: Smoke tests (live-model checks skip when Ollama is absent)
+        run: python tests/smoke_test.py
+
+      - name: System diagnostics
+        run: python main.py --check
+
+  packaging:
+    name: Windows build check
+    runs-on: windows-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install build requirements
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install flask requests beautifulsoup4 psutil numpy sympy pyinstaller
+      - name: Build the EXE
+        # Build validation only; this CI artifact is not a public release.
+        run: python build_windows.py --no-model-copy
+      - name: Install Inno Setup
+        shell: powershell
+        run: choco install innosetup --no-progress -y
+      - name: Compile Windows installer
+        shell: powershell
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) { throw "Inno Setup compiler not found: $iscc" }
+          & $iscc installer\harry.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path 'installer\Output\HarrySetup.exe')) { throw 'Installer output missing' }
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: harry-installer-${{ github.sha }}
+          path: installer/Output/HarrySetup.exe
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload portable build
+        uses: actions/upload-artifact@v4
+        with:
+          name: harry-dist-${{ github.sha }}
+          path: dist/harry_dist
+          if-no-files-found: error
+          retention-days: 7

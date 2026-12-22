@@ -1,64 +1,79 @@
-# HARRY — Personal AI Assistant Knowledge & Engineering Hub
+# HARRY — Personal AI Assistant
 
-Private source-of-truth repository for the HARRY assistant vision, approved personal context, project specifications, engineering standards, and safe self-improvement workflow.
+HARRY is the main, local-first personal AI assistant repository. It combines the HARRY product vision, approved knowledge and security rules with the runnable assistant application.
 
-## What this repository is
-This repository is the curated knowledge and governance layer for HARRY. It is designed to be ingested by HARRY as an administrator-approved skill library. It is not a claim that every referenced application has already been merged, deployed, or migrated.
+## Repository roles
+
+- **HARRY** is the permanent main repository and the place to develop, test, run and release the assistant.
+- **AI-ASSITANYT** is retained as the source/backup repository during migration. New development should target HARRY after the migration is reviewed.
+- Existing HARRY documentation, projects, security policies, website and admin files are preserved.
 
 ## Start here
+
 1. [Core vision](docs/CORE_VISION.md)
 2. [Conversation behaviour](docs/CONVERSATION_BEHAVIOUR.md)
 3. [Security and autonomy policy](security/SECURITY_AND_AUTONOMY.md)
 4. [Project index](projects/PROJECT_INDEX.md)
 5. [Repository integration plan](engineering/REPOSITORY_INTEGRATION.md)
-6. [Skill approval workflow](skills/SKILL_IMPORT_AND_APPROVAL.md)
+6. [Application architecture](docs/ARCHITECTURE.md)
+7. [Implementation and verification status](docs/IMPLEMENTATION_STATUS.md)
+8. [Windows local run guide](docs/LOCAL_RUN_WINDOWS.md)
 
-## Structure
-- `admin/`: approved user profile and preferences. Treat as private personal data.
-- `docs/`: product vision, behaviour, memory and language requirements.
-- `security/`: authentication, authorization, privacy and self-modification boundaries.
-- `projects/`: requirements and status notes for each known project.
-- `skills/`: importable skill specifications and approval process.
-- `engineering/`: repository inventory, testing, release and operations guidance.
-- `integrations/`: authorized social platform integration requirements.
+## What is included in the assistant application
 
-## Important truthfulness rule
-Project descriptions in this repository are specifications/context, not proof of implementation. Verify each source repository, current branch, CI, deployment and runtime before reporting status. Never claim a feature is complete without evidence.
+The migration branch imports the runnable application source from `AI-ASSITANYT` branch `dev` (source commit `b10775195a5d20c236d96ba81ee47228f805deda`). It includes the `main.py` launcher, the `harry_core/` application package, local tools, tests, Windows build/installer sources, mobile scaffolding, deployment templates and application documentation.
 
-## Privacy
-This repository is private because it contains personal profile context and local machine paths. Do not copy this content to a public repository, public website, model-training corpus, or external service without explicit approval. Keep secrets, tokens, passwords, OAuth credentials, private keys, voice samples and biometric data out of Git entirely.
+The application includes conversation and memory, model routing, task planning/execution, tool permissions and audit logging, the local web dashboard, diagnostics, scheduling, document generation, research, vision/screen helpers, voice modules, and the approval-gated self-development components present on that source branch.
 
-## Current migration boundary
-The known source repositories are catalogued in `projects/PROJECT_INDEX.md`. This knowledge hub does not silently overwrite or merge those repositories. Code migration requires inspection, a scoped branch, tests, and a reviewable change set.
+A source file being present does not by itself prove that every feature works on this PC. See [the implementation status ledger](docs/IMPLEMENTATION_STATUS.md) and [test results](docs/TEST_RESULTS.md). Some newer features remain in unmerged source-repository pull requests and are not silently treated as complete.
 
-## Running HARRY locally
+## Run HARRY on Windows
 
-### Current status
-The current `HARRY` repository is a knowledge, specification, and engineering-governance repository. Its current `main` branch README and repository contents do not establish a runnable assistant entry point. The assistant implementation is still in the separate `AI-ASSITANYT` source repository and has not yet been migrated and validated here.
-
-**Therefore, HARRY cannot yet be launched as a complete local assistant from this repository alone.** Do not assume commands such as `python main.py` or `python harry.py` work from this repository until the application code and its supported entry point have been integrated and tested.
-
-### Get the HARRY repository
-On Windows, install Git and Python only when the eventual application requirements specify a supported Python version. Then clone the main repository:
+Use Python 3.10 or newer. From the HARRY repository root:
 
 ```powershell
-git clone https://github.com/harishparlapati-design/HARRY.git
-cd HARRY
+py -3.10 -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements-local.txt
+if (!(Test-Path config.json)) { Copy-Item config.example.json config.json }
+python main.py --check
+python main.py
 ```
 
-This creates a local working copy in the current folder. It does not launch the assistant.
+The dashboard is expected at `http://127.0.0.1:8765`. The default assistant model provider is local Ollama. Install/start Ollama and pull the models named in `config.json` if you want local model-powered responses. HARRY can report a clear provider-unavailable fallback if no model is running.
 
-### Update an existing local copy
-From inside the cloned HARRY folder:
+Useful launch modes:
 
-```powershell
-git pull origin main
-```
+- `python main.py` — console chat plus local dashboard.
+- `python main.py --text` — console chat only.
+- `python main.py --ui` — dashboard only.
+- `python main.py --check` — diagnostics without starting the chat.
+- `python main.py --voice` — voice mode; install the optional voice dependencies and local speech model first.
 
-### Launching the assistant
-A verified launch command, dependency installation steps, environment-variable list, and local URL (if a web UI is provided) will be documented here after the assistant implementation from `AI-ASSITANYT` is migrated into this repository, its configuration is made safe, and the Windows startup path is tested end to end.
+The smaller `requirements-local.txt` supports the local text/dashboard and common desktop/document tools without forcing the large optional speech/biometric ML stack. For optional voice packages, see `requirements.txt`. Do not add personal voice recordings, speaker profiles, API keys, passwords, or local runtime data to Git.
 
-For desktop automation (including controlling applications installed on the Windows PC), HARRY will need a local runtime/agent on that PC. A GitHub repository or cloud-only session cannot directly operate local desktop applications by itself.
+See [Windows setup details](docs/LOCAL_RUN_WINDOWS.md).
 
-### Migration rule
-`HARRY` is the permanent main repository and source of truth. Bring required assistant features from `AI-ASSITANYT` into HARRY without overwriting existing HARRY work. Exclude virtual environments, secrets, credentials, runtime databases, personal voice recordings, biometric profiles, caches, and generated build artifacts. Keep the source repository unchanged as a backup until the migration and tests are complete.
+## Project structure
+
+- `harry_core/` — assistant engine, UI, memory, tools, planning, security, voice and other application modules.
+- `tools/` — legacy-compatible tools loaded by the assistant.
+- `tests/` — deterministic subsystem, security, integration and smoke tests.
+- `docs/` — application architecture, audit, autonomy, performance, test results and setup guides.
+- `admin/`, `security/`, `skills/`, `projects/` — HARRY's approved knowledge, governance and project context.
+- `site/` — HARRY project website source.
+- `deploy/`, `installer/`, `build/` — deployment and Windows packaging source.
+
+## Migration and privacy boundaries
+
+The migration imports source code and text assets, not the source repository's virtual environments, caches, compiled files, voice recordings, trained speaker profile, local configuration, credentials, or Vosk model submodule. The custom wake-word model is also kept out of Git and must be installed locally if that mode is used.
+
+The source branch's open pull requests (including the Learning Hub/social connectors, secure tunnel runner, attachment analysis, Freebuff MCP, ChatGPT bridge and tenant-isolation work) require separate review and CI/runtime validation before their changes are added.
+
+**Repository visibility warning:** GitHub currently reports this HARRY repository as public. Do not store private profile information, secrets, voice data or other personal runtime data in it. Change repository visibility to private before using it as a private personal-data store.
+
+## Truthfulness and safety
+
+Specifications are not proof of implementation. Report a feature as working only after its code, tests and required local runtime have been verified. Sensitive actions must retain HARRY's explicit permission/approval boundaries and audit trail. Keep the source repository unchanged as a backup until HARRY's migration is validated.
