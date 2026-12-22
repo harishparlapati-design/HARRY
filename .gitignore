@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Virtual environments (never commit installed packages)
+.venv/
+venv/
+
+# Logs and temporary files
+*.log
+*.tmp
+logs/
+logs_*.txt
+
+# Personal runtime data (memory, conversations, tasks)
+data/
+memory.json
+conversation_memory.json
+downloads/
+
+# Local configuration and secrets
+config.json
+.env
+.env.*
+
+# Personal voice data / trained models (kept local only, never committed)
+*.pkl
+hareesh_voice_profile.pkl
+voice_samples/
+vosk-model-en-us-0.22/
+vosk-model-*/
+hay_harry_window/
+
+# Tooling
+.freebuff/
+.vscode/
+
+# Build output (the PyInstaller spec is source, not output)
+build/*
+!build/harry.spec
+dist/
+harry_build_info.py
+
+# Hosted deployment secrets (created locally, never committed)
+deploy/.env
+
+# Local wake-word model (install separately if licensed)
+*.ppn
