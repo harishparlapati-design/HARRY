@@ -51,20 +51,20 @@ Use this after setup has already completed on that same computer. It reuses that
 & "E:\HARRY\run.ps1" -Run
 ```
 
-### 4. New device — update pendrive from GitHub, set up and run
+### 4. New device — update the pendrive, first-time setup and run
 
-Use this when the pendrive already contains a HARRY clone, but this computer has never been set up. Git pulls the latest repository files onto the pendrive; `-Update` then creates the local environment if needed, refreshes dependencies and starts HARRY.
+Use this when the HARRY files are already on the pendrive, but this Windows computer has never been set up. The Git pull updates the HARRY repository **on the pendrive**. Then `-Setup` creates this computer's Python environment, installs the required packages and starts HARRY.
 
 ```powershell
-cd E:\HARRY; git pull --ff-only origin main; .\run.ps1 -Update
+git -C E:\HARRY pull --ff-only origin main; & "E:\HARRY\run.ps1" -Setup
 ```
 
-### 5. Already-used device — update pendrive from GitHub and run
+### 5. Already-used device — update the pendrive and run without reinstalling
 
-Use this on a computer that has already run HARRY. Git updates the pendrive files; `-Update` reuses the computer's environment, refreshes dependencies and starts HARRY.
+Use this when HARRY has already been set up on this same Windows computer. The Git pull updates the HARRY repository **on the pendrive**. Then `-Run` reuses the existing environment and starts HARRY. It does not reinstall packages or download dependencies again.
 
 ```powershell
-git -C E:\HARRY pull --ff-only origin main; & "E:\HARRY\run.ps1" -Update
+git -C E:\HARRY pull --ff-only origin main; & "E:\HARRY\run.ps1" -Run
 ```
 
 ### If PowerShell blocks the script
