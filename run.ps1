@@ -42,9 +42,7 @@ function Initialize-Harry {
 }
 
 if ($Update) {
-    if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw "Git is not installed on this device." }
-    & git pull --ff-only origin main
-    if ($LASTEXITCODE -ne 0) { throw "Git update failed. HARRY was not started." }
+    # Run git pull before this mode; this refreshes dependencies and also sets up a new PC.
     Initialize-Harry
 }
 elseif ($Setup) {
