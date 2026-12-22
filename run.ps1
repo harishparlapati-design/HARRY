@@ -20,8 +20,9 @@ if ($ModeCount -gt 1) {
 $Python = (Get-Command py -ErrorAction SilentlyContinue)
 if (-not $Python) { throw "Python Launcher not found. Install Python 3.10 on this device." }
 
-$EncodedPath = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($Repo))
-$Key = ($EncodedPath -replace '[^a-zA-Z0-9]', '').Substring(0, 12).ToLower()
+$PathBytes = [System.Text.Encoding]::UTF8.GetBytes($Repo.ToLowerInvariant())
+$PathHash = [System.Security.Cryptography.SHA256]::Create().ComputeHash($PathBytes)
+$Key = ([BitConverter]::ToString($PathHash) -replace '-', '').Substring(0, 12).ToLowerInvariant()
 $EnvDir = Join-Path $env:LOCALAPPDATA "HARRY\venvs\$Key"
 $VenvPython = Join-Path $EnvDir "Scripts\python.exe"
 $Config = Join-Path $Repo "config.json"
