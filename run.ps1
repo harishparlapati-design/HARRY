@@ -8,7 +8,11 @@ $ErrorActionPreference = "Stop"
 $Repo = $PSScriptRoot
 Set-Location $Repo
 
-if (@($Setup, $Run, $Update | Where-Object { $_ }).Count -gt 1) {
+$ModeCount = 0
+if ($Setup) { $ModeCount++ }
+if ($Run) { $ModeCount++ }
+if ($Update) { $ModeCount++ }
+if ($ModeCount -gt 1) {
     throw "Choose only one mode: -Setup, -Run, or -Update."
 }
 
@@ -16,8 +20,8 @@ if (@($Setup, $Run, $Update | Where-Object { $_ }).Count -gt 1) {
 $Python = (Get-Command py -ErrorAction SilentlyContinue)
 if (-not $Python) { throw "Python Launcher not found. Install Python 3.10 on this device." }
 
-$HashBytes = [System.Security.Cryptography.SHA256]::HashData([System.Text.Encoding]::UTF8.GetBytes($Repo))
-$Key = ([Convert]::ToHexString($HashBytes)).Substring(0, 12).ToLower()
+$EncodedPath = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($Repo))
+$Key = ($EncodedPath -replace '[^a-zA-Z0-9]', '').Substring(0, 12).ToLower()
 $EnvDir = Join-Path $env:LOCALAPPDATA "HARRY\venvs\$Key"
 $VenvPython = Join-Path $EnvDir "Scripts\python.exe"
 $Config = Join-Path $Repo "config.json"
