@@ -6,7 +6,7 @@ This file distinguishes imported source code from features that have been verifi
 |---|---|---|
 | HARRY knowledge, security and project context | Preserved from the original HARRY main branch | Existing HARRY files remain in the target tree |
 | Runnable assistant baseline | Merged into HARRY `main` by PR #4 from AI-ASSITANYT `dev` commit `b10775195a5d20c236d96ba81ee47228f805deda` | GitHub Actions passed on Python 3.10/3.11 (Windows + Ubuntu) and Windows packaging; local PC startup remains |
-| Application files | 114 text/source files imported and merged, including `main.py`, `harry_core/`, `tools/`, `tests/`, requirements, docs and Windows packaging sources | Compare migration branch and run full test matrix |
+| Application files | 115 text/source files imported and merged, including `main.py`, `harry_core/`, `tools/`, `tests/`, requirements, docs and Windows packaging sources | Compare migration branch and run full test matrix |
 | Local Windows startup | Launcher and run guide now included | Must be run on the owner's PC; no local runtime is available to this GitHub integration |
 | Text chat and dashboard | Implemented in imported source | Verify diagnostics, Ollama fallback and browser dashboard locally |
 | Task planning, tools and memory | Implemented in imported source with tests | Run CI and local smoke tests; verify each real desktop capability |
