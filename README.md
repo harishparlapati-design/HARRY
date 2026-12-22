@@ -21,7 +21,7 @@ HARRY is the main, local-first personal AI assistant repository. It combines the
 
 ## What is included in the assistant application
 
-The migration branch imports the runnable application source from `AI-ASSITANYT` branch `dev` (source commit `b10775195a5d20c236d96ba81ee47228f805deda`). It includes the `main.py` launcher, the `harry_core/` application package, local tools, tests, Windows build/installer sources, mobile scaffolding, deployment templates and application documentation.
+HARRY main now includes the runnable application source imported from `AI-ASSITANYT` branch `dev` (source commit `b10775195a5d20c236d96ba81ee47228f805deda`). It includes the `main.py` launcher, the `harry_core/` application package, local tools, tests, Windows build/installer sources, mobile scaffolding, deployment templates and application documentation.
 
 The application includes conversation and memory, model routing, task planning/execution, tool permissions and audit logging, the local web dashboard, diagnostics, scheduling, document generation, research, vision/screen helpers, voice modules, and the approval-gated self-development components present on that source branch.
 
@@ -68,7 +68,7 @@ See [Windows setup details](docs/LOCAL_RUN_WINDOWS.md).
 
 ## Migration and privacy boundaries
 
-The migration imports source code and text assets, not the source repository's virtual environments, caches, compiled files, voice recordings, trained speaker profile, local configuration, credentials, or Vosk model submodule. The custom wake-word model is also kept out of Git and must be installed locally if that mode is used.
+The migration into HARRY main imports source code and text assets, not the source repository's virtual environments, caches, compiled files, voice recordings, trained speaker profile, local configuration, credentials, or Vosk model submodule. The custom wake-word model is also kept out of Git and must be installed locally if that mode is used.
 
 The source branch's open pull requests (including the Learning Hub/social connectors, secure tunnel runner, attachment analysis, Freebuff MCP, ChatGPT bridge and tenant-isolation work) require separate review and CI/runtime validation before their changes are added.
 
