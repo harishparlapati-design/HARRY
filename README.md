@@ -64,7 +64,7 @@ cd E:\HARRY; git pull --ff-only origin main; .\run.ps1 -Update
 Use this on a computer that has already run HARRY. Git updates the pendrive files; `-Update` reuses the computer's environment, refreshes dependencies and starts HARRY.
 
 ```powershell
-cd E:\HARRY; git pull --ff-only origin main; .\run.ps1 -Update
+git -C E:\HARRY pull --ff-only origin main; & "E:\HARRY\run.ps1" -Update
 ```
 
 ### If PowerShell blocks the script
