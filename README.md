@@ -13,6 +13,17 @@ This repository is the curated knowledge and governance layer for HARRY. It is d
 5. [Repository integration plan](engineering/REPOSITORY_INTEGRATION.md)
 6. [Skill approval workflow](skills/SKILL_IMPORT_AND_APPROVAL.md)
 
+## Run the HARRY core (text foundation)
+The `harry_core/` package is the first runnable, tested part of HARRY. It uses only the Python standard library.
+
+- Show configuration and tools: `python -m harry_core --check`
+- One message: `python -m harry_core --once "Hello"`
+- Text chat: `python -m harry_core`
+- Tests: `python -m unittest discover -s tests -p "test_*.py"`
+
+Environment variables: `HARRY_DATA_DIR`, `HARRY_OLLAMA_HOST`, `HARRY_OLLAMA_MODEL`.
+Chat needs a local Ollama server. Without it, HARRY says it cannot answer instead of faking a reply.
+
 ## Structure
 - `admin/`: approved user profile and preferences. Treat as private personal data.
 - `docs/`: product vision, behaviour, memory and language requirements.

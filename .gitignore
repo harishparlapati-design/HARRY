@@ -1,0 +1,37 @@
+# Secrets and local configuration
+.env
+.env.*
+*.secret
+*.key
+*.pem
+
+# Python environments and build output
+.venv/
+venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+
+# Runtime data, logs and local databases
+data/
+*.sqlite3
+*.sqlite3-journal
+*.jsonl
+logs/
+
+# Voice and biometric data — never commit
+voice_samples/
+*.pkl
+*.ppn
+*.wav
+*.mp3
+*.m4a
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
