@@ -2,20 +2,13 @@
 
 These commands are for the HARRY repository root, not the parent folder.
 
-## 1. Get the migrated HARRY branch
+## 1. Update your HARRY checkout
 
-When the migration pull request has been merged into `main`, update your existing checkout:
+The assistant baseline is now merged into HARRY `main`. Update your existing checkout:
 
 ```powershell
 git switch main
 git pull origin main
-```
-
-If you are testing the migration before it is merged:
-
-```powershell
-git fetch origin
-git switch integration/assistant-from-ai-assitanyt-dev
 ```
 
 ## 2. Create and activate a Python environment
